@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelz WebTech UG</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f5f5dc; /* Cream */
+      color: #333;
+    }
+
+    header {
+      background-color: #808080;
+      color: #f5f5dc;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #a9a9a9;
+      padding: 12px 0;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #f5f5dc;
+      font-weight: bold;
+      font-size: 18px;
+      position: relative;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    nav a:hover {
+      color: #333;
+      transform: scale(1.1);
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background: #333;
+      transition: width 0.4s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      padding: 50px 10%;
+      text-align: center;
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    /* === HOME SECTION STYLING === */
+    .hero {
+      background-color: #d3d3d3;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      background-color: #808080;
+      color: #f5f5dc;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .cta-btn:hover {
+      background-color: #333;
+      transform: scale(1.1);
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .feature-box {
+      background-color: #f0f0f0;
+      width: 280px;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .feature-box h3 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .feature-box p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #555;
+    }
+
+    .home-img {
+      width: 75%;
+      max-width: 700px;
+      border-radius: 20px;
+      margin-top: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.4s ease;
+    }
+
+    .home-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === OTHER SECTIONS === */
+    .about-img {
+      width: 70%;
+      max-width: 700px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      margin-top: 25px;
+      transition: transform 0.4s ease;
+    }
+
+    .about-img:hover {
+      transform: scale(1.05);
+    }
+
+    .contact-info, form {
+      background-color: #d3d3d3;
+      border-radius: 15px;
+      padding: 30px;
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+
+    .contact-info:hover, form:hover {
+      transform: scale(1.05);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #808080;
+      color: #f5f5dc;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #333;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      background: #808080;
+      color: #f5f5dc;
+      padding: 15px 0;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .home-img, .about-img {
+        width: 90%;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    Shelz WebTech UG
+  </header>
+
+  <nav>
+    <a href="#" onclick="showTab('home')">Home</a>
+    <a href="#" onclick="showTab('about')">About</a>
+    <a href="#" onclick="showTab('inquiry')">Inquiry & Orders</a>
+    <a href="#" onclick="showTab('contact')">Contact</a>
+  </nav>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="active">
+    <div class="hero">
+      <h2>Welcome to Shelz WebTech UG</h2>
+      <p>We transform digital ideas into real solutions. From creative websites to intelligent software systems, we help businesses grow online and beyond.</p>
+      <button class="cta-btn" onclick="showTab('inquiry')">Get Started</button>
+    </div>
+
+    <div class="features">
+      <div class="feature-box">
+        <h3>🌐 Web Design</h3>
+        <p>We build stunning, responsive, and user-friendly websites tailored to your business goals.</p>
+      </div>
+      <div class="feature-box">
+        <h3>💻 Software Development</h3>
+        <p>Our software engineers design custom systems that make your business faster and smarter.</p>
+      </div>
+      <div class="feature-box">
+        <h3>🛠 IT Consulting</h3>
+        <p>We guide organizations through the digital world with smart strategies and expert solutions.</p>
+      </div>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" alt="Web Design" class="home-img">
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>
+      Shelz WebTech UG is a creative software and website design company committed to providing digital solutions
+      that help businesses grow. We specialize in developing interactive, responsive, and elegant web systems.
+    </p><br>
+    <h3>What We Do as Website Developers</h3>
+    <ul style="text-align:left; display:inline-block; margin-top:10px; line-height:1.8;">
+      <li>✔ Designing visually appealing and user-friendly websites using HTML, CSS, and JavaScript.</li>
+      <li>✔ Developing dynamic web applications and custom business software systems.</li>
+      <li>✔ Building responsive sites that look perfect on computers, tablets, and mobile phones.</li>
+      <li>✔ Integrating online payment systems and e-commerce functionalities.</li>
+      <li>✔ Managing databases and ensuring secure user data handling.</li>
+      <li>✔ Optimizing websites for search engines (SEO) and fast loading times.</li>
+      <li>✔ Offering maintenance, updates, and system troubleshooting for clients.</li>
+      <li>✔ Creating graphic content and digital branding (logos, banners, and UI/UX layouts).</li>
+    </ul>
+    <p><br>At Shelz WebTech UG, we believe that every line of code should tell a story of creativity, efficiency, and innovation.</p>
+    <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d" alt="Software Design" class="about-img">
+  </section>
+
+  <!-- INQUIRY SECTION -->
+  <section id="inquiry">
+    <h2>Inquiries & Orders</h2>
+    <p>Need a website, software, or digital service? Reach out below — we’ll respond quickly.</p>
+    <form>
+      <label for="name"><strong>Full Name:</strong></label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="email"><strong>Email Address:</strong></label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+      <label for="service"><strong>Service Type:</strong></label>
+      <select id="service" name="service">
+        <option>Website Design</option>
+        <option>Software Development</option>
+        <option>System Upgrade</option>
+        <option>Technical Consultation</option>
+      </select>
+
+      <label for="message"><strong>Your Inquiry / Order Details:</strong></label>
+      <textarea id="message" name="message" rows="5" placeholder="Describe your project..." required></textarea>
+
+      <button type="submit">Submit Inquiry</button>
+    </form>
+    <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e" alt="Inquiry Image" class="about-img">
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-info">
+      <p><strong>Phone:</strong> 0706600020</p>
+      <p><strong>Email:</strong> titusshelz@gmail.com</p>
+      <p><strong>Location:</strong> Kampala, Uganda</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1581091215367-59ab6a2142ef" alt="Contact" class="about-img">
+  </section>
+
+  <footer>
+    &copy; 2025 Shelz WebTech UG. All Rights Reserved.
+  </footer>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll("section").forEach(section => {
+        section.classList.remove("active");
+      });
+      document.getElementById(tabId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
